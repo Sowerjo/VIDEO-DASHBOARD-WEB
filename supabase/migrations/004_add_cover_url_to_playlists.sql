@@ -1,0 +1,1 @@
+ALTER TABLE playlists ADD COLUMN IF NOT EXISTS cover_url VARCHAR(500);

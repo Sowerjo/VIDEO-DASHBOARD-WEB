@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Serve existing files directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback: route all other requests to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Optional: basic caching for static assets in /assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  <FilesMatch "\.(ico|jpg|jpeg|png|gif|webp|svg|css|js)$">
+    ExpiresDefault "access plus 7 days"
+  </FilesMatch>
+</IfModule>
